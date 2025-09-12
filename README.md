@@ -5,7 +5,7 @@ Laravel-based one-way video interview app with roles, invitations, public interv
 ## Features
 
 - **Custom authentication**: Register/Login with roles: Admin, Reviewer, Candidate
-- **Role-based dashboards** and policies (no Breeze)
+- **Role-based dashboards** and policies
 - **Interview management**: title, description, is_active, expiry, questions with time limits
 - **Public interviews**: mark interview as public for guest access
 - **Guest submissions**: non-auth users provide name/email and submit
@@ -134,7 +134,7 @@ Default test users (created by seeder):
 
 ## Configuration Notes
 
-- Storage: videos saved to `storage/app/public/submissions`. `php artisan storage:link` exposes at `/storage`.
+- Storage: videos are currently stored locally in `storage/app/public/submissions` (served via `php artisan storage:link` → `/storage`). For production, prefer using S3 (set `FILESYSTEM_DISK=s3`).
 - Mail: default `log` mailer writes emails to `storage/logs/laravel.log`. Switch to Mailtrap/SMTP for testing if desired.
 - Time/Expiry: Carbon used for invitation and interview expiry logic.
 
