@@ -37,7 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/submissions/{submission}/review', [ReviewController::class, 'store'])->name('reviews.store');
     
     // Invitation routes
-    Route::resource('invitations', InvitationController::class);
+    Route::resource('invitations', InvitationController::class)->except(['create', 'store']);
     Route::get('/interviews/{interview}/invite', [InvitationController::class, 'create'])->name('invitations.create');
     Route::post('/interviews/{interview}/invite', [InvitationController::class, 'store'])->name('invitations.store');
     Route::post('/invitations/{invitation}/resend', [InvitationController::class, 'resend'])->name('invitations.resend');
